@@ -1,179 +1,278 @@
 <!doctype html>
 <html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Profil Andien Ayustia Putri</title>
-    <style>
-      body {
-        margin: 0;
-        padding: 0;
-        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-        background-color: #f5f7fa;
-        color: #1a1a1a;
-        text-align: center;
-      }
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Profil Andien Ayustia Putri</title>
 
-      /* Header / Navbar */
-      header {
-        background-color: #007bff;
-        color: white;
-        padding: 20px 40px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-      }
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
 
-      header h1 {
-        margin: 0;
-        font-size: 24px;
-      }
+body{
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    color:#1f2937;
+    overflow-x:hidden;
+    min-height:100vh;
+    position:relative;
+}
 
-      nav a {
-        color: white;
-        text-decoration: none;
-        margin-left: 20px;
-        font-weight: 500;
-      }
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+        linear-gradient(
+            rgba(255,255,255,0.78),
+            rgba(245,247,250,0.88)
+        ),
+        url("Backround UNEJ.png");
+    background-size:cover;
+    background-position:center;
+    z-index:-2;
+}
 
-      nav a:hover {
-        text-decoration: underline;
-      }
+body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+        radial-gradient(circle at top left, rgba(0,123,255,0.15), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(108,99,255,0.15), transparent 35%);
+    z-index:-1;
+}
 
-      /* Profil Card */
-      .profile-container {
-        max-width: 800px;
-        margin: 50px auto;
-        background-color: white;
-        padding: 40px 30px;
-        border-radius: 12px;
-        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
-      }
+header{
+    width:100%;
+    padding:20px 60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    backdrop-filter:blur(10px);
+    background:rgba(255,255,255,0.45);
+    border-bottom:1px solid rgba(255,255,255,0.3);
+}
 
-      /* Foto Profil Lingkaran */
-      .img-wrapper {
-        width: 250px;
-        height: 250px;
-        border-radius: 50%;
-        overflow: hidden;
-        margin: 0 auto 20px auto;
-        border: 4px solid #007bff;
-        display: flex;
-        justify-content: center;
-        align-items: flex-start; /* bagian atas tetap di atas lingkaran */
-        transition: transform 0.3s ease;
-      }
+header h1{
+    color:#0f172a;
+    font-size:24px;
+    font-weight:700;
+}
 
-      .img-wrapper img {
-        width: auto;
-        height: 135%; /* setengah badan terlihat */
-        object-fit: cover;
-        object-position: 0% 0%; /* geser foto ke kiri */
-        transition: transform 0.3s ease;
-      }
+.logo-title{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
 
-      .img-wrapper:hover {
-        transform: scale(1.05);
-      }
+.logo-title img{
+    width:58px;
+    height:58px;
+    object-fit:contain;
+}
 
-      .img-wrapper:hover {
-        transform: scale(1.05);
-      }
+nav{
+    display:flex;
+    gap:24px;
+}
 
-      /* Nama & Bio */
-      h2 {
-        margin-bottom: 10px;
-        font-size: 26px;
-      }
+nav a{
+    text-decoration:none;
+    color:#334155;
+    font-weight:600;
+    transition:0.3s;
+}
 
-      .bio {
-        font-size: 16px;
-        line-height: 1.6;
-        margin-bottom: 30px;
-        max-width: 600px;
-        margin-left: auto;
-        margin-right: auto;
-      }
+nav a:hover{
+    color:#007bff;
+}
 
-      /* Tombol Sosial Media */
-      .social-links {
-        display: flex;
-        justify-content: center;
-        gap: 20px;
-        flex-wrap: wrap;
-      }
+.profile-container{
+    max-width:1000px;
+    margin:70px auto;
+    padding:50px;
+    border-radius:28px;
+    background:rgba(255,255,255,0.62);
+    backdrop-filter:blur(12px);
+    box-shadow:0 10px 40px rgba(0,0,0,0.12);
+    display:flex;
+    align-items:center;
+    gap:50px;
+    flex-wrap:wrap;
+}
 
-      .social-links a {
-        display: inline-block;
-        padding: 10px 20px;
-        border: 2px solid #007bff;
-        border-radius: 8px;
-        color: #007bff;
-        font-weight: bold;
-        text-decoration: none;
-        transition: 0.3s;
-      }
+.img-wrapper{
+    flex:1;
+    min-width:280px;
+    display:flex;
+    justify-content:center;
+}
 
-      .social-links a:hover {
-        background-color: #007bff;
-        color: white;
-      }
+.img-wrapper img{
+    width:320px;
+    height:420px;
+    object-fit:cover;
+    border-radius:28px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+    transition:0.4s;
+}
 
-      /* Footer */
-      footer {
-        text-align: center;
-        margin-top: 50px;
-        padding: 20px 0;
-        font-size: 14px;
-        color: #555;
-      }
+.img-wrapper img:hover{
+    transform:translateY(-6px);
+}
 
-      /* Responsive */
-      @media (max-width: 500px) {
-        .img-wrapper {
-          width: 180px;
-          height: 180px;
-        }
-        h2 {
-          font-size: 22px;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <!-- Header / Navbar -->
-    <header>
-      <h1>Andien Ayustia Putri</h1>
-      <nav>
+.content{
+    flex:1;
+    min-width:300px;
+}
+
+.subtitle{
+    color:#007bff;
+    font-size:18px;
+    margin-bottom:12px;
+    font-weight:600;
+}
+
+.content h2{
+    font-size:42px;
+    margin-bottom:18px;
+    color:#0f172a;
+}
+
+.bio{
+    line-height:1.9;
+    color:#374151;
+    margin-bottom:30px;
+    text-align:justify;
+}
+
+.social-links{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.social-links a{
+    text-decoration:none;
+    padding:12px 22px;
+    border-radius:12px;
+    background:white;
+    color:#007bff;
+    font-weight:600;
+    border:1px solid rgba(0,123,255,0.15);
+    transition:0.3s;
+    box-shadow:0 4px 15px rgba(0,0,0,0.06);
+}
+
+.social-links a:hover{
+    background:#007bff;
+    color:white;
+    transform:translateY(-3px);
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    color:#475569;
+    font-size:14px;
+}
+
+@media(max-width:900px){
+
+    .profile-container{
+        flex-direction:column;
+        text-align:center;
+        padding:35px 25px;
+    }
+
+    .bio{
+        text-align:center;
+    }
+
+    .content h2{
+        font-size:34px;
+    }
+
+    header{
+        padding:18px 25px;
+        flex-direction:column;
+        gap:15px;
+    }
+
+    nav{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+}
+
+@media(max-width:500px){
+
+    .img-wrapper img{
+        width:250px;
+        height:340px;
+    }
+
+    .content h2{
+        font-size:28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo-title">
+        <img src="Logo.png" alt="Logo Universitas Jember">
+        <h1>Andien Ayustia Putri</h1>
+    </div>
+
+    <nav>
         <a href="#">Home</a>
-        <a href="#">Tentang Saya</a>
+        <a href="#">Tentang</a>
         <a href="#">Keahlian</a>
         <a href="#">Proyek</a>
         <a href="#">Kontak</a>
-      </nav>
-    </header>
+    </nav>
+</header>
 
-    <!-- Profil Card -->
-    <div class="profile-container">
-      <div class="img-wrapper">
-        <img src="Foto Andien.JPG.jpeg" alt="Foto Andien Ayustia Putri" />
-      </div>
+<div class="profile-container">
 
-      <h2>Halo, Saya Andien Ayustia Putri</h2>
-      <p class="bio">
-        Saya seorang mahasiswa PGSD di Universitas Jember yang memiliki minat besar dalam dunia pendidikan dan teknologi. Saya percaya bahwa pendidikan adalah kunci untuk membuka potensi setiap individu, dan saya berkomitmen untuk terus belajar dan berkembang dalam bidang ini. Selain itu, saya juga memiliki ketertarikan dalam pengembangan aplikasi dan desain grafis, yang saya gunakan untuk mendukung proses pembelajaran yang lebih interaktif dan menyenangkan.
-      </p>
-
-      <div class="social-links">
-        <a href="andinnnayy10@gmail.com">Email</a>
-        <a href="https://github.com/andienaayustia" target="_blank">GitHub</a>
-         <a href="https://drive.google.com/drive/folders/1T4WWMjJlJab7e-uFBt0eqde6WTevclxb?usp=sharing" target="_blank">Google Drive</a>
-        <a href="https://www.instagram.com/andinayyz?igsh=MXhxczJ1bWwwNjQzeA==" target="_blank">Instagram</a>
-        <a href="https://www.tiktok.com/@4anrd_iqn" target="_blank">TikTok</a>
-      </div>
+    <div class="img-wrapper">
+        <img src="Foto Andien.JPG.jpeg" alt="Foto Andien Ayustia Putri">
     </div>
 
-    <footer>&copy; 2026 Andien Ayustia Putri. All rights reserved.</footer>
-  </body>
+    <div class="content">
+
+        <div class="subtitle">
+            Mahasiswi PGSD • Universitas Jember
+        </div>
+
+        <h2>Halo, Saya Andien Ayustia Putri</h2>
+
+        <p class="bio">
+            Saya merupakan mahasiswi Program Studi Pendidikan Guru Sekolah Dasar (PGSD) Universitas Jember yang memiliki minat dalam bidang pendidikan, teknologi, dan pengembangan media pembelajaran kreatif. Saya percaya bahwa pendidikan memiliki peran penting dalam membentuk generasi yang inovatif, sehingga saya terus berupaya mengembangkan kemampuan akademik maupun keterampilan digital untuk mendukung proses pembelajaran yang lebih interaktif dan menyenangkan.
+        </p>
+
+        <div class="social-links">
+            <a href="mailto:andinnnayy10@gmail.com">Email</a>
+            <a href="https://github.com/andienaayustia" target="_blank">GitHub</a>
+            <a href="https://drive.google.com/drive/folders/1T4WWMjJlJab7e-uFBt0eqde6WTevclxb?usp=sharing" target="_blank">Google Drive</a>
+            <a href="https://www.instagram.com/andinayyz?igsh=MXhxczJ1bWwwNjQzeA==" target="_blank">Instagram</a>
+            <a href="https://www.tiktok.com/@4anrd_iqn" target="_blank">TikTok</a>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    © 2026 Andien Ayustia Putri • Portfolio Akademik
+</footer>
+
+</body>
 </html>
